@@ -48,6 +48,92 @@
       height: 70px;
       border: 0;
     }
+
+    .info-button {
+      position: fixed;
+      z-index: 2;
+      top: 1.25rem;
+      right: 1.25rem;
+      display: grid;
+      width: 2.5rem;
+      height: 2.5rem;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      background: #000;
+      color: #fff;
+      font: 700 0.55rem/1 Arial, sans-serif;
+      cursor: pointer;
+      animation: info-pulse 2.8s ease-in-out infinite;
+    }
+
+    .info-button:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    .info-dialog {
+      width: min(38rem, calc(100vw - 2rem));
+      max-height: calc(100dvh - 2rem);
+      margin: auto;
+      padding: 1.5rem;
+      overflow-y: auto;
+      border: none;
+      background: #000;
+      color: #fff;
+      font: 1rem/1.5 Inter, sans-serif;
+      font-weight: 200;
+    }
+
+    .info-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .info-dialog p {
+      margin: 0 0 1rem;
+    }
+
+    .info-dialog p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .info-dialog-header {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 1rem;
+    }
+
+    .info-close {
+      display: grid;
+      width: 2rem;
+      height: 2rem;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      background: transparent;
+      color: #fff;
+      font: 1.25rem/1 Roboto, sans-serif;
+      cursor: pointer;
+    }
+
+    @keyframes info-pulse {
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.45);
+        transform: scale(1);
+      }
+
+      50% {
+        box-shadow: 0 0 0 7px rgba(0, 0, 0, 0);
+        transform: scale(1.06);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .info-button {
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -61,6 +147,15 @@
       >
     </picture>
   </main>
+  <button class="info-button" type="button" aria-label="Info">INFO</button>
+  <dialog class="info-dialog" id="info-dialog" aria-label="Deep Cuts information">
+    <form class="info-dialog-header" method="dialog">
+      <button class="info-close" type="submit" aria-label="Close information">&times;</button>
+    </form>
+    <p>Deep Cuts is a mixtape radio station curated by Tessa Theil, who also serves as the artistic director of the website. You will be able to reach the website at www.deepcutsmixtap.es. Optional: If the listeners like what they hear, they can send you a monetary thank you via a tipping button. It will be the massive passive income you always dreamed of.</p>
+    <p>If you want to pursue this path, reach out to your loving sister, who will program the final website for you. If not, just enjoy the mixtape she made for you. It cuts deep.</p>
+    <p>I love you, my dearest!</p>
+  </dialog>
   <footer>
     <iframe
       title="Kiosk Radio Mixcloud player"
@@ -68,5 +163,11 @@
       allow="encrypted-media; fullscreen; autoplay; idle-detection; speaker-selection; web-share"
     ></iframe>
   </footer>
+  <script>
+    const infoButton = document.querySelector('.info-button');
+    const infoDialog = document.querySelector('#info-dialog');
+
+    infoButton.addEventListener('click', () => infoDialog.showModal());
+  </script>
 </body>
 </html>
